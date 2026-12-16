@@ -1,0 +1,14 @@
+{
+  "roles": {
+    "observer": {"grants": ["metrics:read"], "inherits": []},
+    "operator": {"grants": ["incidents:ack"], "inherits": ["observer"]},
+    "legacy-admin": {"grants": ["billing:export", "incidents:ack"], "inherits": ["operator"]},
+    "bot-reader": {"grants": ["incidents:read"], "inherits": []}
+  },
+  "principals": {
+    "amira": {"roles": ["legacy-admin", "observer"], "direct": ["billing:export"], "approved": ["incidents:ack", "metrics:read"]},
+    "case-bot": {"roles": ["bot-reader"], "direct": [], "approved": ["incidents:read", "metrics:read"]},
+    "former-contractor": {"roles": [], "direct": ["incidents:read"], "approved": []},
+    "new-hire": {"roles": ["observer"], "direct": [], "approved": null}
+  }
+}
